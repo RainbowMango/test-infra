@@ -638,6 +638,7 @@ func (ru RepoUpdates) DoUpdates(org string, gc client) error {
 				repo := item.repo
 				update := item.update
 				logrus.WithField("org", org).WithField("repo", repo).WithField("why", update.Why).Debug("running update")
+				fmt.Printf("[JUSTFORDEBUG]: update.Why=%s\n", update.Why)
 				switch update.Why {
 				case "missing":
 					err := gc.AddRepoLabel(org, repo, update.Wanted.Name, update.Wanted.Description, update.Wanted.Color)
